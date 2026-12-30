@@ -148,7 +148,7 @@ def install_stubs():
 
 def main() -> int:
     install_stubs()
-    kode = (ROOT / "app.py").read_text()
+    kode = (ROOT / "app.py").read_text(encoding="utf-8")
     glb = {"__name__": "__main__", "__file__": str(ROOT / "app.py")}
     try:
         exec(compile(kode, str(ROOT / "app.py"), "exec"), glb)

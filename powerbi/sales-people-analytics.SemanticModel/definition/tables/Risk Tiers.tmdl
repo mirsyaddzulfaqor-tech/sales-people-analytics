@@ -1,0 +1,21 @@
+table 'Risk Tiers'
+	lineageTag: 26b6f4a3-71a1-a9f6-7827-037668eef22c
+
+	column Tier
+		dataType: string
+		lineageTag: 7f3dcf54-d873-4b42-acd3-917d63f8e07d
+		summarizeBy: none
+		sourceColumn: Tier
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		lineageTag: a2cf8c07-d70f-c9f8-911d-693a4c1c6481
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Risk Tiers' = m
+		mode: import
+		source =
+				#table(type table [Tier = text, Order = Int64.Type], {{"Low", 1}, {"Moderate", 2}, {"High", 3}, {"Critical", 4}})
+

@@ -1,0 +1,57 @@
+{
+  "name": "Portfolio.json",
+  "dataColors": [
+    "#2a78d6",
+    "#eb6834",
+    "#1baf7a",
+    "#eda100",
+    "#e87ba4",
+    "#6da7ec"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1f2933",
+  "tableAccent": "#2a78d6",
+  "good": "#1baf7a",
+  "bad": "#d03b3b",
+  "neutral": "#fab219",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 11
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 11
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 11
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

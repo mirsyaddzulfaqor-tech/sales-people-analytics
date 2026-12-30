@@ -1,0 +1,21 @@
+table 'Attainment Bands'
+	lineageTag: 8699a666-44b4-a1fb-32c2-f619aabcb2ac
+
+	column Band
+		dataType: string
+		lineageTag: e93b7f19-29a5-1a4b-d2a4-23b905f37a2a
+		summarizeBy: none
+		sourceColumn: Band
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		lineageTag: 9810ecbb-d8ff-db15-71a4-e21e3d249987
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Attainment Bands' = m
+		mode: import
+		source =
+				#table(type table [Band = text, Order = Int64.Type], {{"<80%", 1}, {"80-89%", 2}, {"90-99%", 3}, {"100-114%", 4}, {"115%+", 5}})
+

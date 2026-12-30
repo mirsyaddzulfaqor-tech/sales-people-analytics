@@ -1,0 +1,134 @@
+table Reps
+	lineageTag: cbb3cb94-8fbd-a05b-fe62-3b880d9255a2
+
+	column rep_id
+		dataType: string
+		lineageTag: 4882eb57-ba78-194c-0b82-30119c2023f4
+		summarizeBy: none
+		sourceColumn: rep_id
+
+	column region
+		dataType: string
+		lineageTag: 7cce9402-5292-2346-2f69-189e587fe80d
+		summarizeBy: none
+		sourceColumn: region
+
+	column city
+		dataType: string
+		lineageTag: c69ec944-b73e-7dd2-bbb2-fe4727462421
+		summarizeBy: none
+		sourceColumn: city
+
+	column level
+		dataType: string
+		lineageTag: 05f74ff3-bee8-febc-3eb1-24f47d490fd5
+		summarizeBy: none
+		sourceColumn: level
+
+	column employment_status
+		dataType: string
+		lineageTag: f96d67eb-4e9f-3b25-4a1c-fb74aa1990a6
+		summarizeBy: none
+		sourceColumn: employment_status
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 2070b0aa-2a3e-6595-01e8-0db38562581a
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column avg_quota_fairness
+		dataType: double
+		formatString: 0.00
+		lineageTag: ce0e1641-871f-b416-e4c5-568fde38421b
+		summarizeBy: none
+		sourceColumn: avg_quota_fairness
+
+	column avg_attainment
+		dataType: double
+		formatString: 0%
+		lineageTag: edd63eb4-0d3b-5fcb-d740-2128a47a5c6f
+		summarizeBy: none
+		sourceColumn: avg_attainment
+
+	column quota_band
+		dataType: string
+		lineageTag: b281cb56-862c-6262-5c37-d5fd498b3125
+		summarizeBy: none
+		sourceColumn: quota_band
+
+	column tenure_months
+		dataType: double
+		formatString: 0
+		lineageTag: 8df54a14-350e-0b72-e10c-63de0a08c5b0
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+	column attain_3m
+		dataType: double
+		formatString: 0%
+		lineageTag: 445edd06-2d98-a9d6-073d-57d4744da18e
+		summarizeBy: none
+		sourceColumn: attain_3m
+
+	column risk
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ba118628-efba-b94b-ab18-1908434aa0d9
+		summarizeBy: none
+		sourceColumn: risk
+
+	column risk_tier
+		dataType: string
+		lineageTag: 2b662146-bf4a-751a-d9fe-123f693134a2
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+	column main_reasons
+		dataType: string
+		lineageTag: d5ca4df6-5427-946a-ed25-05cfd219ecaa
+		summarizeBy: none
+		sourceColumn: main_reasons
+
+	column 'Recruitment & onboarding'
+		dataType: double
+		lineageTag: d4b9cc64-b6e6-2a1c-d1e6-a37b313dad74
+		summarizeBy: none
+		sourceColumn: Recruitment & onboarding
+
+	column 'Vacant territory'
+		dataType: double
+		lineageTag: 2e35780d-f05b-9a77-4cc3-41a15fdc88b4
+		summarizeBy: none
+		sourceColumn: Vacant territory
+
+	column 'Replacement ramp-up'
+		dataType: double
+		lineageTag: 6dcba74e-91d1-7a80-d10a-ea84d0b301fd
+		summarizeBy: none
+		sourceColumn: Replacement ramp-up
+
+	column Total
+		dataType: double
+		lineageTag: 7aa08420-ce81-307e-30bb-bc2f4a4070da
+		summarizeBy: none
+		sourceColumn: Total
+
+	column exit_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: b1209f8a-c43c-1e73-eb0d-c33b458a494e
+		summarizeBy: none
+		sourceColumn: exit_month
+
+	partition Reps = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "reps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"rep_id", type text}, {"region", type text}, {"city", type text}, {"level", type text}, {"employment_status", type text}, {"is_active", Int64.Type}, {"avg_quota_fairness", type number}, {"avg_attainment", type number}, {"quota_band", type text}, {"tenure_months", type number}, {"attain_3m", type number}, {"risk", type number}, {"risk_tier", type text}, {"main_reasons", type text}, {"Recruitment & onboarding", type number}, {"Vacant territory", type number}, {"Replacement ramp-up", type number}, {"Total", type number}, {"exit_month", type date}}, "en-US")
+				in
+				    Typed
+

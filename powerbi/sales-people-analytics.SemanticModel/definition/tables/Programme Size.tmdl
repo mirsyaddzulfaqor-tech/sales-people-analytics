@@ -1,0 +1,15 @@
+table 'Programme Size'
+	lineageTag: c11d3911-3137-d78f-4aa9-56b386d0ae87
+
+	column 'Reps treated'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55b2a775-cf12-455c-2620-92b831ebdb68
+		summarizeBy: none
+		sourceColumn: Reps treated
+
+	partition 'Programme Size' = m
+		mode: import
+		source =
+				#table(type table [#"Reps treated" = Int64.Type], List.Transform({1..16}, each {_ * 5}))
+

@@ -1,0 +1,15 @@
+table 'Success Rate'
+	lineageTag: a76f1ad5-3c7e-262d-59a3-6cb25614b7ba
+
+	column 'Success rate'
+		dataType: double
+		formatString: 0%
+		lineageTag: a98d0e43-7c7c-0cf2-a3b2-0bbb666efe83
+		summarizeBy: none
+		sourceColumn: Success rate
+
+	partition 'Success Rate' = m
+		mode: import
+		source =
+				#table(type table [#"Success rate" = number], List.Transform({2..14}, each {_ * 0.05}))
+

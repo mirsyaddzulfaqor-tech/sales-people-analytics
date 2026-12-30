@@ -1,0 +1,5 @@
+expression DataFolder = "C:\PROJECT Power BI\Portofolio GitHub\sales-people-analytics\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 88be0397-9839-9b00-b5f5-b92343624d4f
+
+	annotation PBI_ResultType = Text
+

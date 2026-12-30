@@ -1,0 +1,24 @@
+driver,source,coefficient
+Lateness rate (3 mo),HR,-0.01218182291266473
+Unexcused absence (3 mo),HR,0.07201320550457999
+Lateness getting worse,HR,0.13531049948546472
+Overtime hours (3 mo),HR,0.0538915109453361
+Leave taken (3 mo),HR,0.06416716598203157
+Leave balance,HR,0.11220490620398153
+Tenure (months),HR,0.10972050599828113
+Commute to territory,HR,0.14256935434035897
+Reports per supervisor,HR,0.2678449176233173
+Contract status,HR,0.1926297624068073
+Probation status,HR,0.17377343627639805
+Level: Senior rep,HR,0.014051904569496112
+Level: Team leader,HR,-0.048080111936959935
+Quota attainment (3 mo),Sales,-0.19715918411714478
+Quota attainment (6 mo),Sales,-0.21440293401525648
+Attainment trend,Sales,-0.009183815339273172
+Consecutive months below quota,Sales,0.41963715459378004
+Quota unfairness,Sales,0.19741584772445417
+Incentive vs base salary,Sales,-0.10519020120951234
+Months with zero incentive (of 3),Sales,-0.021006842156436358
+Outlet coverage (3 mo),Sales,-0.021939418593841735
+Strike rate (3 mo),Sales,0.004327352173301254
+Lines per call,Sales,0.027855854762648832

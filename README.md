@@ -52,6 +52,22 @@ actually missing is the join to a system another team owns.
   there so the reader can find the point where the programme stops paying for
   itself, rather than being handed one flattering number.
 
+## Power BI report
+
+![Overview page of the Power BI report](images/overview.png)
+
+The same model and numbers as the app, in a five-page report:
+[`powerbi/sales-people-analytics.pbix`](powerbi/). Overview, risk model, watchlist,
+programme and quotas. The programme page has three selectors, so a manager
+can see when the programme stops paying for itself.
+
+| Watchlist | Programme |
+|---|---|
+| ![Watchlist page](images/watchlist.png) | ![Programme page](images/programme.png) |
+
+To rebuild the tables behind it, run `python -m src.powerbi_export`, then set the
+`DataFolder` parameter in Power BI to the full path of `powerbi\data\` and refresh.
+
 ## Running it
 
 ```bash
@@ -74,7 +90,9 @@ src/generate_data.py    synthetic data generator (420 reps x 36 months)
 src/features.py         feature engineering and labelling, HR vs sales split
 src/model.py            risk model, rolling-origin evaluation, calibration check
 src/economics.py        attrition cost and intervention simulation
+src/powerbi_export.py   tables for the Power BI report, from the same model
 src/theme.py            chart palette and styling
+powerbi/                the Power BI report and its data
 tests/smoke_test.py     runs app.py against Streamlit/Plotly stubs
 ASSUMPTIONS.md          every reference figure with its source
 ```

@@ -1,0 +1,21 @@
+table 'Quota Bands'
+	lineageTag: 662fe420-6a0f-ae84-3d0f-bc4375be1d94
+
+	column Band
+		dataType: string
+		lineageTag: 7a8c93e7-49cb-b3f3-4d8a-4e3925bdb493
+		summarizeBy: none
+		sourceColumn: Band
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		lineageTag: 57aa993c-8346-6025-ef3e-b337490a33a7
+		summarizeBy: none
+		sourceColumn: Order
+
+	partition 'Quota Bands' = m
+		mode: import
+		source =
+				#table(type table [Band = text, Order = Int64.Type], {{"Loose", 1}, {"Fair", 2}, {"Tight", 3}, {"Unreasonable", 4}})
+

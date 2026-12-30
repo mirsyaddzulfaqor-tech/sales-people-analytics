@@ -13,3 +13,4 @@ data/*qontak*
 data/*internal*
 *.xlsx
 *.xls
+**/.pbi/

@@ -1,0 +1,32 @@
+table Drivers
+	lineageTag: d84012cb-67c5-f78d-aa30-454f934d6037
+
+	column driver
+		dataType: string
+		lineageTag: 063102cf-577c-67b1-7693-f4512cc6f386
+		summarizeBy: none
+		sourceColumn: driver
+
+	column source
+		dataType: string
+		lineageTag: 1ac345e9-339e-37b7-0ad2-ee3d39a4e0ba
+		summarizeBy: none
+		sourceColumn: source
+
+	column coefficient
+		dataType: double
+		formatString: 0.00
+		lineageTag: fcef9cdc-b9b6-d9e6-a9df-1891f27271ac
+		summarizeBy: none
+		sourceColumn: coefficient
+
+	partition Drivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "drivers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"driver", type text}, {"source", type text}, {"coefficient", type number}}, "en-US")
+				in
+				    Typed
+

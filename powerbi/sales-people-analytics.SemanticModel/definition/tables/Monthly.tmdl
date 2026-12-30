@@ -1,0 +1,60 @@
+table Monthly
+	lineageTag: f6e1e66b-7d21-5ae0-1026-447c6c9dab0e
+
+	column rep_id
+		dataType: string
+		lineageTag: a1d97af5-f834-22da-46a4-47a3018864b9
+		summarizeBy: none
+		sourceColumn: rep_id
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fff3b3f9-d7a8-1806-bff9-74f7837b6768
+		summarizeBy: none
+		sourceColumn: month
+
+	column tenure_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b3976c5-90a8-c93c-3ff7-2c3e2e9eb374
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+	column attainment
+		dataType: double
+		formatString: 0%
+		lineageTag: 60204b98-87c4-1f8d-f771-d0053d99013f
+		summarizeBy: none
+		sourceColumn: attainment
+
+	column outlet_coverage
+		dataType: double
+		formatString: 0%
+		lineageTag: 5feaae74-5fc6-2b2b-0545-bbce5ac76b99
+		summarizeBy: none
+		sourceColumn: outlet_coverage
+
+	column incentive_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 7a79fe94-975d-f626-9904-cb38f1f5ff06
+		summarizeBy: none
+		sourceColumn: incentive_idr
+
+	column attainment_band
+		dataType: string
+		lineageTag: 07791804-4f04-ded1-71df-5e36afe99c75
+		summarizeBy: none
+		sourceColumn: attainment_band
+
+	partition Monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "monthly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"rep_id", type text}, {"month", type date}, {"tenure_months", Int64.Type}, {"attainment", type number}, {"outlet_coverage", type number}, {"incentive_idr", type number}, {"attainment_band", type text}}, "en-US")
+				in
+				    Typed
+

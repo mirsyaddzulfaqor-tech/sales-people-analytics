@@ -1,0 +1,16 @@
+relationship 1f974167-916f-92d9-b05a-55ec33cb11b2
+	fromColumn: Monthly.rep_id
+	toColumn: Reps.rep_id
+
+relationship 79c605c2-02e4-650b-a2c0-a643bd872e40
+	fromColumn: Reps.quota_band
+	toColumn: 'Quota Bands'.Band
+
+relationship bb3a9cc3-80f3-6339-6069-957284913949
+	fromColumn: Monthly.attainment_band
+	toColumn: 'Attainment Bands'.Band
+
+relationship adbb4944-c969-0481-633a-16c86a65531a
+	fromColumn: Reps.risk_tier
+	toColumn: 'Risk Tiers'.Tier
+

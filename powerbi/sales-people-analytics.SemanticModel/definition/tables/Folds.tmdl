@@ -1,0 +1,65 @@
+table Folds
+	lineageTag: 3b5eaa7c-8b29-a04b-f4ee-263b8067c3be
+
+	column fold
+		dataType: string
+		lineageTag: 0ed8e9f0-93bf-6b7b-fecc-043479a8679b
+		summarizeBy: none
+		sourceColumn: fold
+
+	column model
+		dataType: string
+		lineageTag: 12a321d0-6eb2-f87d-7883-01e91fdd1a53
+		summarizeBy: none
+		sourceColumn: model
+
+	column auc
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1cc54530-d36b-d072-32c3-28900e015082
+		summarizeBy: none
+		sourceColumn: auc
+
+	column pr_auc
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6ec061e9-208b-1c6b-c66f-670550683c6d
+		summarizeBy: none
+		sourceColumn: pr_auc
+
+	column lift
+		dataType: double
+		formatString: 0.0
+		lineageTag: a02a69c6-6619-84d2-c0c1-424681bd06b1
+		summarizeBy: none
+		sourceColumn: lift
+
+	column n_test
+		dataType: int64
+		lineageTag: bfc90f18-0939-fc9c-8698-94b50a123e65
+		summarizeBy: none
+		sourceColumn: n_test
+
+	column n_positive
+		dataType: int64
+		lineageTag: a1e50eef-88eb-bac4-ae1a-5ab1e84a718d
+		summarizeBy: none
+		sourceColumn: n_positive
+
+	column base_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 46f3ac03-5cd9-b910-5eee-ac376cd7b79a
+		summarizeBy: none
+		sourceColumn: base_rate
+
+	partition Folds = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_folds.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"fold", type text}, {"model", type text}, {"auc", type number}, {"pr_auc", type number}, {"lift", type number}, {"n_test", Int64.Type}, {"n_positive", Int64.Type}, {"base_rate", type number}}, "en-US")
+				in
+				    Typed
+

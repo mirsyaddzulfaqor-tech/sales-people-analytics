@@ -1,0 +1,188 @@
+table 'Key Measures'
+	lineageTag: 0c197c07-05e8-c314-45ac-88aefec0aa5f
+
+	measure 'Active Reps' = ```
+			CALCULATE ( COUNTROWS ( Reps ), Reps[is_active] = 1 )
+			```
+		formatString: #,0
+		lineageTag: a35fa6f9-088c-bf8d-79b0-d69ee1857401
+
+	measure 'Resigned Reps' = ```
+			CALCULATE ( COUNTROWS ( Reps ), Reps[is_active] = 0 )
+			```
+		formatString: #,0
+		lineageTag: b8a12c11-9ba2-6963-f310-5af59cd704e3
+
+	measure 'Share Resigned' = ```
+			DIVIDE ( [Resigned Reps], COUNTROWS ( Reps ) )
+			```
+		formatString: 0%
+		lineageTag: ef027240-1a4b-8c92-3aa9-a25a42458574
+
+	measure 'Annual Turnover' = ```
+			VAR Months = CALCULATE ( DISTINCTCOUNT ( Monthly[month] ), ALL ( Monthly ), ALL ( Reps ) )
+			RETURN 1 - POWER ( 1 - [Share Resigned], 12 / Months )
+			```
+		formatString: 0.0%
+		lineageTag: d31e1aba-d012-2658-5e3e-cb2fa3d16faf
+
+	measure 'Expected Leavers 3M' = ```
+			SUM ( Reps[risk] )
+			```
+		formatString: 0.0
+		lineageTag: 8af243dd-20c1-5f33-9b53-dacda4e05769
+
+	measure 'Average Risk' = ```
+			AVERAGE ( Reps[risk] )
+			```
+		formatString: 0.0%
+		lineageTag: 4800abc9-2936-202d-ea1a-700823b1732f
+
+	measure 'Cost per Resignation' = ```
+			DIVIDE ( AVERAGE ( Reps[Total] ), 1000000 )
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 507b7a34-ca6d-8284-79cf-67d30e015b5a
+
+	measure 'Recruitment Cost' = ```
+			DIVIDE ( AVERAGE ( Reps[Recruitment & onboarding] ), 1000000 )
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: d7838745-7f5b-08e8-bb70-b0e201ffd65e
+
+	measure 'Vacancy Cost' = ```
+			DIVIDE ( AVERAGE ( Reps[Vacant territory] ), 1000000 )
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 9567eb5e-28f6-9eda-11ea-c271543d64cc
+
+	measure 'Ramp-up Cost' = ```
+			DIVIDE ( AVERAGE ( Reps[Replacement ramp-up] ), 1000000 )
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 24fe0bbb-6551-f4ba-ddb4-2a10223c4614
+
+	measure 'Average Attainment' = ```
+			AVERAGE ( Monthly[attainment] )
+			```
+		formatString: 0%
+		lineageTag: bd977703-852c-6d38-29e7-4fa0373bd795
+
+	measure 'Average Coverage' = ```
+			AVERAGE ( Monthly[outlet_coverage] )
+			```
+		formatString: 0%
+		lineageTag: 336b83d2-f9fe-3edd-d24c-7333e52fbd6f
+
+	measure 'Average Incentive' = ```
+			DIVIDE ( AVERAGE ( Monthly[incentive_idr] ), 1000000 )
+			```
+		formatString: \I\D\R 0.0\M
+		lineageTag: 033bad39-15f0-716d-f77f-b288cee25352
+
+	measure AUC = ```
+			AVERAGE ( Folds[auc] )
+			```
+		formatString: 0.00
+		lineageTag: 40043930-d557-01fa-cfb7-e592183f980d
+
+	measure 'Top Decile Lift' = ```
+			AVERAGE ( Folds[lift] )
+			```
+		formatString: 0.0\x
+		lineageTag: 397d7fa3-55ee-97b9-f12f-e5aaa88a18c0
+
+	measure 'AUC HR Only' = ```
+			CALCULATE ( [AUC], Folds[model] = "HR only" )
+			```
+		formatString: 0.00
+		lineageTag: 04b208e8-cb11-5672-5836-34563caf1bf8
+
+	measure 'AUC Sales Only' = ```
+			CALCULATE ( [AUC], Folds[model] = "Sales only" )
+			```
+		formatString: 0.00
+		lineageTag: 01b51f9e-f864-7ad8-a472-8e4e8c5c8f88
+
+	measure 'AUC Combined' = ```
+			CALCULATE ( [AUC], Folds[model] = "Combined" )
+			```
+		formatString: 0.00
+		lineageTag: b9d2480a-d87e-6b7b-63a1-22db034f60af
+
+	measure 'Driver Effect' = ```
+			SUM ( Drivers[coefficient] )
+			```
+		formatString: 0.00
+		lineageTag: b6c46513-5f43-5909-1810-d23284e13e66
+
+	measure 'Watchlist Reps' = ```
+			CALCULATE ( COUNTROWS ( Reps ), Reps[risk_tier] IN { "Moderate", "High", "Critical" } ) + 0
+			```
+		formatString: 0
+		lineageTag: 33632417-4d7b-fca5-66d9-2085ac8357f1
+
+	measure 'Reps in Tier' = ```
+			COUNTROWS ( FILTER ( Reps, Reps[is_active] = 1 ) ) + 0
+			```
+		formatString: 0
+		lineageTag: 7a10f4a9-f509-5f61-bd1f-a1b69bd8946e
+
+	measure 'Resigned in Unreasonable Band' = ```
+			CALCULATE ( [Share Resigned], Reps[quota_band] = "Unreasonable" )
+			```
+		formatString: 0%
+		lineageTag: 66ad2702-3616-e71c-910c-e0d15d17ea38
+
+	measure 'Resigned in Other Bands' = ```
+			CALCULATE ( [Share Resigned], Reps[quota_band] <> "Unreasonable" )
+			```
+		formatString: 0%
+		lineageTag: e48948c1-0140-9186-7b86-da1a54ed7342
+
+	measure 'Programme Cost' = ```
+			VAR Size = SELECTEDVALUE ( 'Programme Size'[Reps treated], 20 )
+			VAR Treated = MIN ( Size, [Active Reps] )
+			RETURN Treated * SELECTEDVALUE ( 'Cost per Rep'[IDR million], 3.5 )
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 67135435-c1bd-f8ce-f11f-2e89b650d4fc
+
+	measure 'Loss Avoided' = ```
+			-- Risk x success rate x cost: never assumes everyone treated stays
+			VAR Size = SELECTEDVALUE ( 'Programme Size'[Reps treated], 20 )
+			VAR Treated = TOPN ( Size, FILTER ( Reps, Reps[is_active] = 1 ), Reps[risk], DESC )
+			RETURN SUMX ( Treated, Reps[risk] ) * SELECTEDVALUE ( 'Success Rate'[Success rate], 0.35 ) * AVERAGEX ( Treated, Reps[Total] ) / 1000000
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 40781853-7e75-43d6-c68e-263372a06853
+
+	measure 'Net Result' = ```
+			[Loss Avoided] - [Programme Cost]
+			```
+		formatString: \I\D\R #,0\M;-\I\D\R #,0\M
+		lineageTag: 360df96c-84e8-59b7-7074-79d80814ca4c
+
+	measure 'Return on Programme' = ```
+			DIVIDE ( [Net Result], [Programme Cost] )
+			```
+		formatString: 0.0\x;-0.0\x
+		lineageTag: e6ccc3d5-7e47-8130-c79f-63a527b2f083
+
+	measure 'Tier Colour' = ```
+			SWITCH ( SELECTEDVALUE ( Reps[risk_tier] ), "Critical", "#d03b3b", "High", "#c2570c", "Moderate", "#b7791f", "#15803d" )
+			```
+		lineageTag: 6aa227fa-1351-6da7-4993-41382ff511fd
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 601b93df-4e42-db56-0a3d-519330c10d89
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				#table(type table [Placeholder = text], {})
+

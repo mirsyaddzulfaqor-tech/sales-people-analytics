@@ -1,0 +1,15 @@
+table 'Cost per Rep'
+	lineageTag: 793ed214-a17f-936c-e319-33940ad69c08
+
+	column 'IDR million'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 957e4005-9da4-eb27-e4f3-aa81da8d0afe
+		summarizeBy: none
+		sourceColumn: IDR million
+
+	partition 'Cost per Rep' = m
+		mode: import
+		source =
+				#table(type table [#"IDR million" = number], List.Transform({2..40}, each {_ * 0.5}))
+
