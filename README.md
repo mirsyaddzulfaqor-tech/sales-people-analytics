@@ -54,7 +54,9 @@ actually missing is the join to a system another team owns.
 
 ## Power BI report
 
-![Overview page of the Power BI report](images/overview.png)
+![A 36-second tour of the Power BI report](images/tour.gif)
+
+[Watch the tour in full quality](images/tour.mp4) or see the [overview page](images/overview.png).
 
 The same model and numbers as the app, in a five-page report:
 [`powerbi/sales-people-analytics.pbix`](powerbi/). Overview, risk model, watchlist,
